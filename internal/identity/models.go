@@ -68,34 +68,40 @@ var hillsRequestModel = requestModel{
 	userImageToken:   "api_key",
 }
 
+const (
+	yambyVersion        = "2.1.1.0"
+	hillsAndroidVersion = "1.11.0"
+	hillsWindowsVersion = "1.7.2"
+)
+
 var Profiles = map[string]Profile{
 	"yamby": {
 		Key:            "yamby",
 		Label:          "Yamby Android",
 		ClientName:     "Yamby",
-		ClientVersion:  "2.1.0.11",
+		ClientVersion:  yambyVersion,
 		DeviceName:     "Android",
 		DeviceIDFormat: "uuid",
-		UserAgent:      "Yamby/2.1.0.11(Android",
+		UserAgent:      "Yamby/" + yambyVersion + "(Android",
 		requests:       yambyRequestModel,
 	},
 	"hills_android": {
 		Key:            "hills_android",
 		Label:          "Hills Android",
 		ClientName:     "Hills",
-		ClientVersion:  "1.10.1",
+		ClientVersion:  hillsAndroidVersion,
 		DeviceName:     "diting",
 		DeviceIDLength: 16,
-		UserAgent:      "Hills/1.10.1 (android; 15)",
+		UserAgent:      "Hills/" + hillsAndroidVersion + " (android; 15)",
 		requests:       hillsRequestModel,
 	},
 	"hills_windows": {
 		Key:            "hills_windows",
 		Label:          "Hills Windows",
 		ClientName:     "Hills Windows",
-		ClientVersion:  "1.5.5",
+		ClientVersion:  hillsWindowsVersion,
 		DeviceIDLength: 32,
-		UserAgent:      "Hills Windows/1.5.5 (windows; 19041.vb_release.191206-1406)",
+		UserAgent:      "Hills Windows/" + hillsWindowsVersion + " (windows; 19041.vb_release.191206-1406)",
 		requests:       hillsRequestModel,
 	},
 }

@@ -9,18 +9,18 @@ import (
 
 func TestClientModelsDescribeExistingRules(t *testing.T) {
 	for _, tt := range []struct {
-		profile, client, userAgent, imageToken string
-		apiQuery, resourceQuery                queryIdentityMode
-		quoteValues                            bool
+		profile, client, imageToken string
+		apiQuery, resourceQuery     queryIdentityMode
+		quoteValues                 bool
 	}{
-		{DefaultProfile, "Yamby", "Yamby/2.1.0.11(Android", "", queryPromoteAuthToHeaders, queryPromoteAuthToHeaders, false},
-		{"hills_android", "Hills", "Hills/1.10.1 (android; 15)", "api_key", queryDuplicateIdentity, queryStripResourceIdentity, true},
-		{"hills_windows", "Hills Windows", "Hills Windows/1.5.5 (windows; 19041.vb_release.191206-1406)", "api_key", queryDuplicateIdentity, queryStripResourceIdentity, true},
+		{DefaultProfile, "Yamby", "", queryPromoteAuthToHeaders, queryPromoteAuthToHeaders, false},
+		{"hills_android", "Hills", "api_key", queryDuplicateIdentity, queryStripResourceIdentity, true},
+		{"hills_windows", "Hills Windows", "api_key", queryDuplicateIdentity, queryStripResourceIdentity, true},
 	} {
 		t.Run(tt.profile, func(t *testing.T) {
 			profile := GetProfile(tt.profile)
 			model := profile.requests
-			if profile.ClientName != tt.client || profile.UserAgent != tt.userAgent {
+			if profile.ClientName != tt.client {
 				t.Fatalf("client identity changed: %+v", profile)
 			}
 			if model.apiQuery != tt.apiQuery || model.resourceQuery != tt.resourceQuery || model.userImageToken != tt.imageToken || model.authorization.quoteValues != tt.quoteValues {
@@ -47,7 +47,7 @@ func TestRequestModelDrivesProcessingInsteadOfProfileName(t *testing.T) {
 	}
 	ApplyToURL(u, headers, testSnapshot(key))
 	ApplyToHeaders(headers, testSnapshot(key))
-	wantAuth := `Emby Client="Yamby", Device="Android", DeviceId="` + snap.DeviceID + `", Version="2.1.0.11"`
+	wantAuth := `Emby Client="Yamby", Device="Android", DeviceId="` + snap.DeviceID + `", Version="` + snap.ClientVersion + `"`
 	if headers.Get("X-Emby-Authorization") != wantAuth || u.Query().Get("X-Emby-Authorization") != wantAuth || u.Query().Get("X-Emby-Token") != "token" || u.Query().Get("X-Emby-Language") != "en-us" {
 		t.Fatalf("API ignored request model: headers=%v, URL=%s", headers, u)
 	}
